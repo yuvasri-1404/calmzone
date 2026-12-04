@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CalmZone</title>
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #F4F6F2;
+      color: #526B58;
+      line-height: 1.6;
+    }
+
+   
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background-color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #526B58;
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+    }
+
+    nav ul li {
+      margin-left: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #526B58;
+    }
+
+    nav ul li a:hover {
+      color: #A3B49A;
+    }
+
+  
+    #home {
+      min-height: 100vh;
+      background: linear-gradient(#EAF1E8, #B5C9B5);
+      text-align: center;
+      padding: 150px 20px 50px 20px;
+    }
+
+    #home h1 {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    #home p {
+      font-size: 20px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      margin: 8px;
+      background-color: #526B58;
+      color: white;
+      text-decoration: none;
+      border: 2px solid #526B58;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #A3B49A;
+      border-color: #A3B49A;
+    }
+
+    .btn2 {
+      background-color: transparent;
+      color: #526B58;
+    }
+
+    .nature {
+      font-size: 60px;
+      margin-top: 60px;
+    }
+
+    /* ---------- general section ---------- */
+    section {
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .green-bg {
+      background-color: #EAF1E8;
+    }
+
+    section h2 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .desc {
+      margin-bottom: 30px;
+    }
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      background-color: white;
+      width: 300px;
+      margin: 15px;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card h3 {
+      margin: 10px 0;
+    }
+
+    .card p {
+      margin-bottom: 15px;
+    }
+
+    .icon {
+      font-size: 40px;
+    }
+
+    audio {
+      width: 100%;
+    }
+
+    video {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      background-color: #B5C9B5;
+    }
+
+    
+    .quote-box {
+      background-color: white;
+      width: 80%;
+      max-width: 600px;
+      margin: 30px auto 0 auto;
+      padding: 40px 25px;
+      border-radius: 15px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    #quote {
+      font-size: 22px;
+      font-style: italic;
+      margin-bottom: 25px;
+      min-height: 70px;
+      transition: opacity 0.5s; /* this makes the fade effect */
+    }
+
+    #about p {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .plants {
+      font-size: 50px;
+      margin-top: 25px;
+    }
+
+    footer {
+      background-color: #526B58;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    footer a {
+      color: white;
+      margin: 0 8px;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    footer p {
+      margin: 8px 0;
+    }
+
+    /* ---------- for phones and tablets ---------- */
+    @media (max-width: 700px) {
+      nav {
+        flex-direction: column;
+        padding: 10px;
+      }
+
+      nav ul li {
+        margin: 8px 8px 0 8px;
+      }
+
+      #home {
+        padding-top: 190px;
+      }
+
+      #home h1 {
+        font-size: 32px;
+      }
+
+      .card {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- navigation bar -->
+  <nav>
+    <a href="#home" class="logo">🌿 CalmZone</a>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#meditation">Meditation</a></li>
+      <li><a href="#relaxation">Relaxation</a></li>
+      <li><a href="#quotes">Daily Quotes</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- hero section -->
+  <section id="home">
+    <h1>Find Your Calm. Find Yourself.</h1>
+    <p>Take a deep breath, slow down, and give your mind the peace it deserves.</p>
+    <a href="#meditation" class="btn">Start Meditating</a>
+    <a href="#relaxation" class="btn btn2">Explore Relaxation</a>
+    <div class="nature"></div>
+  </section>
+
+  <!-- audio section -->
+  <section id="meditation" class="green-bg">
+    <h2>Your Moment of Peace</h2>
+    <p class="desc">Make time for yourself. Relax your mind and reconnect with the present moment.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="icon">🧘</div>
+        <h3>Guided Meditation</h3>
+        <p>A gentle session to calm your thoughts.</p>
+        <audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+      </div>
+
+      <div class="card">
+        <div class="icon">🌿</div>
+        <h3>Nature Sounds</h3>
+        <p>Peaceful sounds to feel close to nature.</p>
+        <audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3"></audio>
+      </div>
+
+      <div class="card">
+        <div class="icon">🌬️</div>
+        <h3>Deep Breathing Music</h3>
+        <p>Slow music to help you breathe deeply.</p>
+        <audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3"></audio>
+      </div>
+
+      <div class="card">
+        <div class="icon">🎹</div>
+        <h3>Relaxing Piano Music</h3>
+        <p>Soft piano music to relax and unwind.</p>
+        <audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3"></audio>
+      </div>
+    </div>
+  </section>
+
+  <!-- video section -->
+  <section id="relaxation">
+    <h2>Relax. Breathe. Recharge.</h2>
+    <p class="desc">Watch these videos and let your stress go away.</p>
+
+    <div class="cards">
+      <div class="card">
+        <video controls preload="metadata">
+          <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+          Your browser does not support video.
+        </video>
+        <h3>Guided Breathing Exercise</h3>
+        <p>Follow along and slow down your breathing.</p>
+      </div>
+
+      <div class="card">
+        <video controls preload="metadata">
+          <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+          Your browser does not support video.
+        </video>
+        <h3>Peaceful Nature Video</h3>
+        <p>Calm nature scenery to rest your eyes.</p>
+      </div>
+
+      <div class="card">
+        <video controls preload="metadata">
+          <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+          Your browser does not support video.
+        </video>
+        <h3>Mindfulness Meditation</h3>
+        <p>A short practice to focus on the present.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- quote section -->
+  <section id="quotes" class="green-bg">
+    <h2>A Little Wisdom for Today</h2>
+    <div class="quote-box">
+      <p id="quote"></p>
+      <button class="btn" onclick="newQuote()">New Quote</button>
+    </div>
+  </section>
+
+  <!-- tips section -->
+  <section id="tips">
+    <h2>Small Steps, Better Days</h2>
+
+    <div class="cards">
+      <div class="card">
+        <div class="icon">🌬️</div>
+        <h3>Deep Breathing</h3>
+        <p>Take a few slow, mindful breaths.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">💧</div>
+        <h3>Stay Hydrated</h3>
+        <p>Drink enough water throughout the day.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">📵</div>
+        <h3>Digital Detox</h3>
+        <p>Take a short break from screens.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🙏</div>
+        <h3>Practice Gratitude</h3>
+        <p>Appreciate three good things in your life.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- about section -->
+  <section id="about" class="green-bg">
+    <h2>A Peaceful Space Just for You</h2>
+    <p>CalmZone is a little corner of the internet created to help you slow down, relax, and reconnect with yourself. Whether you need a moment of silence, peaceful music, or a little inspiration, CalmZone is here to remind you that your mental peace matters.</p>
+    <div class="plants">🌿🌸🍃🪴🌱</div>
+  </section>
+
+  <!-- footer -->
+  <footer>
+    <h3>🌿 CalmZone</h3>
+    <p>Breathe in peace. Breathe out stress.</p>
+    <p>
+      <a href="#home">Home</a>
+      <a href="#meditation">Meditation</a>
+      <a href="#relaxation">Relaxation</a>
+      <a href="#quotes">Daily Quotes</a>
+      <a href="#about">About</a>
+    </p>
+    <p>&copy; 2025 CalmZone. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // array that stores all the quotes (22 quotes)
+    var quotes = [
+      "Peace comes from within. Do not seek it outside.",
+      "Happiness is not something ready-made. It comes from your own actions.",
+      "Take a deep breath. This moment is the only one you have for sure.",
+      "You deserve your own love and kindness.",
+      "Patience is not just waiting, it is how you behave while waiting.",
+      "Positive thoughts create a positive life.",
+      "A journey of a thousand miles begins with a single step.",
+      "Within you there is a quiet place you can go to anytime.",
+      "Nothing can bring you peace but yourself.",
+      "Be kind to yourself. You are doing the best you can.",
+      "Growth begins at the end of your comfort zone.",
+      "Smile, breathe and go slowly.",
+      "The present moment is full of joy if you pay attention.",
+      "Self-care is not selfish. You cannot pour from an empty cup.",
+      "Nature does not hurry, yet everything gets done.",
+      "Every day may not be good, but there is something good in every day.",
+      "A calm mind brings inner strength and confidence.",
+      "Do not let yesterday take up too much of today.",
+      "Small steps every day lead to big changes.",
+      "Love yourself first and everything else falls into place.",
+      "Quiet your mind and your heart will speak.",
+      "Be patient with yourself. Good things take time."
+    ];
+
+    var quoteElement = document.getElementById("quote");
+    var lastNumber = -1; // stores the last quote number so it is not repeated
+
+    // this function picks a random quote that is different from the last one
+    function newQuote() {
+      var number = Math.floor(Math.random() * quotes.length);
+
+      // keep picking again if we get the same quote as before
+      while (number == lastNumber) {
+        number = Math.floor(Math.random() * quotes.length);
+      }
+      lastNumber = number;
+
+      // fade out, change the text, then fade in
+      quoteElement.style.opacity = 0;
+      setTimeout(function () {
+        quoteElement.innerText = quotes[number];
+        quoteElement.style.opacity = 1;
+      }, 500);
+    }
+
+    // show one quote when the page opens
+    newQuote();
+
+    // when one audio or video starts, pause all the others
+    var allMedia = document.querySelectorAll("audio, video");
+
+    for (var i = 0; i < allMedia.length; i++) {
+      allMedia[i].addEventListener("play", function (event) {
+        for (var j = 0; j < allMedia.length; j++) {
+          if (allMedia[j] != event.target) {
+            allMedia[j].pause();
+          }
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Bank Account</h2>
+<script>
+class BankAccount {
+    balance = 50000;
+    deposit(amount) {
+        this.balance += amount;
+    }
+    withdraw(amount) {
+        if (amount <= this.balance) {
+            this.balance -= amount;
+        }
+        else{
+            document.write("Insufficient balance!<br>");
+        }
+    }
+    display() {
+        document.write("Balance: Rs." + this.balance);
+    }
+}
+let yuanbaoaccount = new BankAccount();
+document.write("Chen Zheyuan's Account: <br>");
+yuanbaoaccount.display();
+document.write("<br>");
+yuanbaoaccount.deposit(10000);
+document.write("After depositing Rs.10000: <br>");
+yuanbaoaccount.display();
+document.write("<br>");
+yuanbaoaccount.withdraw(20000);
+document.write("After withdrawing Rs.20000: <br>");
+yuanbaoaccount.display();
+document.write("<br>");
+document.write("<br>");
+let dhanushaccount = new BankAccount();
+document.write("Dhanush's Account: <br>");
+dhanushaccount.display();
+document.write("<br>");
+dhanushaccount.deposit(10000);
+document.write("After depositing Rs.10000: <br>");
+dhanushaccount.display();
+document.write("<br>");
+dhanushaccount.withdraw(20000);
+document.write("After withdrawing Rs.20000: <br>");
+dhanushaccount.display();
+let simbuaccount = new BankAccount();
+document.write("<br><br>Simbu's Account: <br>");
+simbuaccount.display();
+simbuaccount.withdraw(6000);-
+document.write("<br>After withdrawing Rs.6000: <br>");
+simbuaccount.display();
+
+let vijayaccount = new BankAccount();
+document.write("<br><br>Vijay's Account: <br>");
+vijayaccount.display();
+vijayaccount.withdraw(6000);
+document.write("<br>After withdrawing Rs.6000: <br>");
+vijayaccount.display();
+
+
+</script>
+</body>
+</html>
